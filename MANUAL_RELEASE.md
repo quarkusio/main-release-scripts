@@ -280,8 +280,18 @@ It won't do anything for maintenance releases.
 
 **Do not execute it when releasing old branches**
 
+GitHub releases are immutable once published so the CLI is published in two steps.
+
+Before publishing the GitHub release, create the draft GitHub release with the CLI archives attached:
+
 ```
-./publish-cli.sh --maintenance=<true|false>
+./publish-cli.sh --maintenance=<true|false> release
+```
+
+Then, once the GitHub release has been published, publish the packages (SDKMAN, Homebrew, Chocolatey):
+
+```
+./publish-cli.sh --maintenance=<true|false> publish
 ```
 
 ## Update the quickstarts
