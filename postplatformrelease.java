@@ -118,7 +118,8 @@ public class postplatformrelease implements Runnable {
 
         if (release != null) {
             // the release might have been created by JReleaser so we make sure it is named after the version
-            release.update().name(version).body(createReleaseDescription(issues)).update();
+            // GitHub drops the tag of a draft release when it is updated without the tag so we have to pass it again
+            release.update().tag(version).name(version).body(createReleaseDescription(issues)).update();
             System.out.println("Release " + version + " updated - " + release.getHtmlUrl());
             return;
         }
