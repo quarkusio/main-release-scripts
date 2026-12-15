@@ -24,7 +24,11 @@ else
   VERSION=$2
 fi 
 
-if [ -f work/branch ]; then
+if [ -f work/emergency-release-core-branch ]; then
+  # work/branch contains the dedicated branch the emergency release was built from (e.g. 3.33.4-emergency)
+  # but the CLI packages have to target the version branch (e.g. 3.33)
+  BRANCH=$(echo "$VERSION" | cut -d. -f1,2)
+elif [ -f work/branch ]; then
   BRANCH=$(cat work/branch)
 else
   BRANCH="main"
