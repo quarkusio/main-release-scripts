@@ -1,4 +1,5 @@
 //usr/bin/env jbang "$0" "$@" ; exit $?
+//REPOS google=https://maven-central.storage-download.googleapis.com/maven2/,mavencentral
 //DEPS io.quarkus.platform:quarkus-bom:3.17.7@pom
 //DEPS io.quarkus:quarkus-picocli
 //DEPS org.kohsuke:github-api:1.326
